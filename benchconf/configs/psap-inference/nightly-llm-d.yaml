@@ -1,0 +1,23 @@
+metadata:
+  labels:
+    name: nightly-llm-d
+    description: Five-turn conversations with reusable prefixes for nightly EPP testing.
+spec:
+  backend:
+    kind: openai_http
+    request_format: /v1/chat/completions
+  profile:
+    kind: concurrent
+  data:
+  - kind: synthetic_text
+    prompt_tokens: 128
+    output_tokens: 128
+    turns: 5
+    prefix_buckets:
+    - prefix_count: 64
+      prefix_tokens: 10000
+  constraints:
+  - kind: max_duration
+    seconds: 120
+benchmarks:
+- profile.streams: 32
