@@ -18,8 +18,8 @@ spec:
     prompt_tokens: 128
     output_tokens: 128
     turns: 5
-    prefix_tokens: 512
-    prefix_count: 10000
+    prefix_tokens: 10000
+    prefix_count: 1024
   constraints:
   - kind: max_duration
     seconds: 275
